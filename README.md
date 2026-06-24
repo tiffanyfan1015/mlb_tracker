@@ -1,6 +1,6 @@
 # MLB Player Form Tracker
 
-小型靜態網站，用 MLB Stats API 查詢 MLB 球員近況，支援：
+小型靜態網站，部屬在 mlb.tiffanyfan.com，用 MLB Stats API 查詢 MLB 球員近況，支援：
 
 - 先選球隊再選球員
 - 直接輸入球員名字搜尋
