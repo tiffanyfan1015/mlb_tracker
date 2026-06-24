@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swiss Dugout Board | MLB Team Today</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme-key="swiss" data-page-key="today">
+    <div class="page-shell">
+      <header class="grid-header">
+        <div class="header-block title-block">
+          <p class="kicker" data-i18n="eyebrow">MLB Team Today Performance</p>
+          <h1 data-i18n="title">MLB Tracker</h1>
+        </div>
+        <div class="header-block note-block"><p data-i18n="subtitle">Pick a team to inspect today's game: score, inning line, and player-by-player batting and pitching logs for both clubs.</p></div>
+        <div class="header-block lang-block header-tools">
+          <nav class="page-nav page-nav--primary" aria-label="Pages">
+            <a data-page-link="player" data-i18n="navPlayer" href="./">Player Form</a>
+            <a data-page-link="today" data-i18n="navToday" href="./team-today.html">Today's Game</a>
+            <a data-page-link="recent" data-i18n="navRecent" href="./team-recent.html">Team Form</a>
+          </nav>
+          <div class="page-selectors">
+            <label for="languageSelect"><span data-i18n="languageLabel">Language</span><select id="languageSelect"><option value="zh-Hant">繁中</option><option value="en">English</option></select></label>
+            <label for="themeSelect"><span data-i18n="styleLabel">Style</span><select id="themeSelect"><option value="sunday">Sunday Sports</option><option value="swiss">Swiss Dugout</option><option value="poster">Bold Poster</option></select></label>
+          </div>
+        </div>
+      </header>
+      <main class="swiss-grid">
+        <aside class="module controls-module">
+          <div class="module-head"><h2 data-i18n="controlsTitle">Controls</h2><p data-i18n="controlsHint">If the team is off today, the page will show no game today and the next scheduled game.</p></div>
+          <div class="controls-stack">
+            <label class="field"><span data-i18n="teamLabel">Team</span><select id="teamSelect"><option value="" data-i18n="teamLoading">Loading teams...</option></select></label>
+            <button id="loadButton" type="button" class="module-button module-button-accent"><span data-i18n="loadButton">Load today's game</span></button>
+          </div>
+          <p id="statusMessage" class="status-message" aria-live="polite"></p>
+        </aside>
+        <section class="module player-module">
+          <div id="emptyState" class="empty-state"><h3 data-i18n="controlsHint">If the team is off today, the page will show no game today and the next scheduled game.</h3></div>
+          <div id="nextGameCard" class="next-game-card" hidden><strong data-i18n="nextGameTitle">Next game</strong><p id="nextGameText" class="player-context"></p></div>
+          <div id="resultsSection" hidden>
+            <div class="scoreboard-strip">
+              <div id="awayBlock" class="scoreboard-team scoreboard-team--away"></div>
+              <div id="centerBlock" class="scoreboard-center"></div>
+              <div id="homeBlock" class="scoreboard-team"></div>
+            </div>
+            <p class="player-meta" id="gameMeta"></p>
+            <h2 id="gameTitle"></h2>
+          </div>
+        </section>
+        <section class="module summary-module"><div class="module-head"><h2 data-i18n="gameSummaryTitle">Game summary</h2></div><div id="summaryCards" class="summary-cards summary-cards--tight"></div></section>
+        <section class="module trend-module"><div class="module-head"><h2 data-i18n="linescoreTitle">Linescore</h2></div><div class="table-wrap"><table><thead id="linescoreHead"></thead><tbody id="linescoreBody"></tbody></table></div></section>
+        <section class="module table-module">
+          <div class="split-panels">
+            <section class="panel-card"><div class="module-head"><h2 data-i18n="battingTitle">Batting lines</h2></div><p id="battingNote" class="table-note"></p><div class="table-wrap"><table><thead><tr><th data-i18n="playerCol">Player</th><th data-i18n="posCol">Pos</th><th data-i18n="abCol">AB</th><th data-i18n="rCol">R</th><th data-i18n="hCol">H</th><th data-i18n="rbiCol">RBI</th><th data-i18n="bbCol">BB</th><th data-i18n="soCol">SO</th><th data-i18n="avgCol">AVG</th></tr></thead><tbody id="awayBattingBody"></tbody><tbody id="homeBattingBody"></tbody></table></div></section>
+            <section class="panel-card"><div class="module-head"><h2 data-i18n="pitchingTitle">Pitching lines</h2></div><p id="pitchingNote" class="table-note"></p><div class="table-wrap"><table><thead><tr><th data-i18n="playerCol">Player</th><th data-i18n="ipCol">IP</th><th data-i18n="hCol">H</th><th data-i18n="erCol">ER</th><th data-i18n="bbCol">BB</th><th data-i18n="soCol">SO</th><th data-i18n="eraCol">ERA</th></tr></thead><tbody id="awayPitchingBody"></tbody><tbody id="homePitchingBody"></tbody></table></div></section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="../site.js"></script>
+    <script type="module" src="../team-today.js"></script>
+  </body>
+</html>

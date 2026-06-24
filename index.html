@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MLB Tracker</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell home-shell">
+      <header class="masthead home-masthead">
+        <div class="masthead-top home-top">
+          <div>
+            <p class="kicker" id="homeEyebrow">MLB Tracker</p>
+            <h1 id="homeTitle">MLB Tracker</h1>
+          </div>
+          <div class="header-tools">
+            <nav class="page-nav page-nav--primary" aria-label="Pages">
+              <a id="homePlayerLink" href="./sunday-sports-section/">球員近況</a>
+              <a id="homeTodayLink" href="./sunday-sports-section/team-today.html">今日比賽</a>
+              <a id="homeRecentLink" href="./sunday-sports-section/team-recent.html">球隊近況</a>
+            </nav>
+            <div class="page-selectors">
+              <label class="lang-switch" for="homeLanguageSelect">
+                <span id="homeLanguageLabel">語言</span>
+                <select id="homeLanguageSelect" aria-label="Language">
+                  <option value="zh-Hant">繁中</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+              <label class="lang-switch" for="homeThemeSelect">
+                <span id="homeStyleLabel">版型</span>
+                <select id="homeThemeSelect" aria-label="Style">
+                  <option value="sunday">Sunday Sports</option>
+                  <option value="swiss">Swiss Dugout</option>
+                  <option value="poster">Bold Poster</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+        <p class="deck" id="homeSubtitle">
+          先選你要看的頁面，再切換語言或版型。資料與功能一致，差別只在版式與視覺呈現。
+        </p>
+      </header>
+    </div>
+
+    <script src="./home.js"></script>
+  </body>
+</html>

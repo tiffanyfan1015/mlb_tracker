@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunday Sports Section | MLB Player Form Tracker</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-theme-key="sunday" data-page-key="player">
+    <div class="page-shell">
+      <header class="masthead">
+        <div class="masthead-top">
+          <div>
+            <p class="kicker" data-i18n="eyebrow">MLB Player Form Tracker</p>
+            <h1 data-i18n="title">MLB Tracker</h1>
+          </div>
+          <div class="header-tools">
+            <nav class="page-nav page-nav--primary" aria-label="Pages">
+              <a data-page-link="player" data-i18n="navPlayer" href="./">Player Form</a>
+              <a data-page-link="today" data-i18n="navToday" href="./team-today.html">Today's Game</a>
+              <a data-page-link="recent" data-i18n="navRecent" href="./team-recent.html">Team Form</a>
+            </nav>
+            <div class="page-selectors">
+              <label class="lang-switch" for="languageSelect">
+                <span data-i18n="languageLabel">Language</span>
+                <select id="languageSelect" aria-label="Language">
+                  <option value="zh-Hant">繁中</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+              <label class="lang-switch" for="themeSelect">
+                <span data-i18n="styleLabel">Style</span>
+                <select id="themeSelect" aria-label="Style">
+                  <option value="sunday">Sunday Sports</option>
+                  <option value="swiss">Swiss Dugout</option>
+                  <option value="poster">Bold Poster</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+        <p class="deck" data-i18n="subtitle">
+          Search by team or player name, filter from a start date, and compare
+          hitter or pitcher form over the most recent games.
+        </p>
+      </header>
+
+      <section class="query-strip">
+        <div class="query-grid">
+          <label class="field">
+            <span data-i18n="teamLabel">Team</span>
+            <div class="select-with-logo">
+              <img id="teamSelectLogo" class="team-select-logo" alt="" hidden />
+              <select id="teamSelect">
+                <option value="" data-i18n="teamLoading">Loading teams...</option>
+              </select>
+            </div>
+          </label>
+          <label class="field">
+            <span data-i18n="playerSelectLabel">Player from roster</span>
+            <select id="playerSelect" disabled>
+              <option value="" data-i18n="selectTeamFirst">Select a team first</option>
+            </select>
+          </label>
+          <label class="field field-search">
+            <span data-i18n="playerSearchLabel">Direct player search</span>
+            <div class="search-row">
+              <input id="playerSearchInput" type="text" autocomplete="off" />
+              <button id="playerSearchButton" type="button">
+                <span data-i18n="searchButton">Search</span>
+              </button>
+            </div>
+          </label>
+          <label class="field">
+            <span data-i18n="startDateLabel">Start date</span>
+            <input id="startDateInput" type="date" />
+          </label>
+          <label class="field">
+            <span data-i18n="gameCountLabel">Recent games</span>
+            <select id="gameCountSelect">
+              <option value="3">3</option>
+              <option value="5" selected>5</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+          <div class="field field-action">
+            <span data-i18n="actionLabel">Run query</span>
+            <button id="loadButton" type="button" class="load-button">
+              <span data-i18n="loadButton">Load games</span>
+            </button>
+          </div>
+        </div>
+        <div id="searchResults" class="search-results" hidden></div>
+        <p id="statusMessage" class="status-message" aria-live="polite"></p>
+      </section>
+
+      <main class="editorial-layout">
+        <section class="lead-column">
+          <div id="emptyState" class="empty-state">
+            <h3 data-i18n="emptyTitle">No player loaded yet</h3>
+            <p data-i18n="emptyBody">
+              Choose a team and player, or search by name to load recent game logs.
+            </p>
+          </div>
+
+          <div id="resultsSection" hidden>
+            <article class="player-feature">
+              <div class="player-visual">
+                <img id="playerHeadshot" class="player-headshot" alt="" hidden />
+                <img id="teamLogo" class="team-logo" alt="" hidden />
+              </div>
+              <p class="player-meta" id="playerMeta"></p>
+              <h2 id="playerName"></h2>
+              <p id="playerContext" class="player-context"></p>
+              <div class="chip-row">
+                <span id="playerRoleChip" class="chip"></span>
+                <span id="sampleChip" class="chip"></span>
+              </div>
+            </article>
+
+            <section class="trend-module">
+              <div class="section-head">
+                <h3 data-i18n="trendTitle">Recent trend</h3>
+                <p id="trendCaption" class="trend-caption"></p>
+              </div>
+              <canvas id="trendCanvas" width="920" height="220"></canvas>
+            </section>
+          </div>
+        </section>
+
+        <aside class="stats-column">
+          <section class="summary-module">
+            <div class="section-head">
+              <h3 data-i18n="summaryTitle">Player Summary</h3>
+              <p data-i18n="summaryHint">Recent form updates after each query.</p>
+            </div>
+            <div id="summaryCards" class="summary-cards"></div>
+          </section>
+        </aside>
+
+        <section class="table-module">
+          <div class="section-head">
+            <h3 data-i18n="tableTitle">Game log</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="statsTableHead"></thead>
+              <tbody id="statsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="../site.js"></script>
+    <script src="../app.js"></script>
+  </body>
+</html>
